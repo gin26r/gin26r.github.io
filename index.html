@@ -63,7 +63,31 @@
       .container { margin: 0 auto; }
       body:not(.sidebar-hidden) .sidebar { box-shadow: 4px 0 20px rgba(15, 23, 42, 0.12); }
     }
-  </style>
+      .theme-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 5px 12px; font: inherit; font-size: 0.88rem; font-weight: 500; cursor: pointer; }
+    .theme-btn:hover { background: #334155; }
+    body.dark-mode {
+      color: #e2e8f0;
+      background:
+        linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.82)),
+        url("images/bg.jpeg") center / cover no-repeat fixed;
+    }
+    body.dark-mode .sidebar { background: #0f172a; border-right-color: #1e293b; }
+    body.dark-mode .side-brand { color: #f8fafc; }
+    body.dark-mode .side-btn { color: #cbd5e1; }
+    body.dark-mode .side-btn:hover { background: #1e293b; }
+    body.dark-mode .side-btn.active { background: #1e3a8a; color: #ffffff; }
+    body.dark-mode .submenu { border-left-color: #334155; }
+    body.dark-mode .side-bottom { border-top-color: #1e293b; }
+    body.dark-mode .project-panel { background: #1e293b; border-color: #334155; }
+    body.dark-mode .project-panel p,
+    body.dark-mode .bio,
+    body.dark-mode .meta,
+    body.dark-mode .footer { color: #cbd5e1; }
+    body.dark-mode .summary-item { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+    body.dark-mode .skills li { background: #1e3a8a; color: #dbeafe; }
+    body.dark-mode a { color: #93c5fd; }
+    body.dark-mode .footer { border-top-color: #334155; }
+</style>
 </head>
 <body>
   <aside class="sidebar" aria-label="Menu samping">
@@ -172,6 +196,10 @@
         </div>
       </section>
       <section id="kontak">
+        <div class="top-links">
+  <button type="button" id="themeToggle" class="theme-btn" aria-label="Ganti tema terang atau gelap">Gelap</button>
+  <a href="#kontak">Kontak</a>
+</div>
         <h2>Kontak</h2>
         <p>Email: <a href="mailto:emailanda@contoh.com">emailanda@contoh.com</a></p>
         <p>GitHub: <a href="https://github.com" target="_blank" rel="noopener">https://github.com</a></p>
@@ -181,7 +209,20 @@
       <p>&copy; 2027 Nama Anda</p>
     </footer>
   </div>
-      <script>
+      const themeBtn = document.getElementById("themeToggle");
+    const applyTheme = (dark) => {
+      document.body.classList.toggle("dark-mode", dark);
+      if (themeBtn) themeBtn.textContent = dark ? "Terang" : "Gelap";
+    };
+    applyTheme(localStorage.getItem("portfolioTheme") === "dark");
+    if (themeBtn) {
+      themeBtn.onclick = () => {
+        const nextDark = !document.body.classList.contains("dark-mode");
+        localStorage.setItem("portfolioTheme", nextDark ? "dark" : "light");
+        applyTheme(nextDark);
+      };
+    }  
+  <script>
     const buttons = document.querySelectorAll("button.side-btn");
     const panels = document.querySelectorAll(".project-panel");
     const toggleBtn = document.getElementById("toggleSidebar");
