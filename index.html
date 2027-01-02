@@ -149,7 +149,7 @@
           <p>Tuliskan daftar proyek teknis, konfigurasi sistem, atau dokumentasi perangkat.</p>
         </div>
       </section>
-      <section id="kontak">
+      <section i3d="kontak">
         <h2>Kontak</h2>
         <p>Email: <a href="mailto:emailanda@contoh.com">emailanda@contoh.com</a></p>
         <p>GitHub: <a href="https://github.com" target="_blank" rel="noopener">https://github.com</a></p>
@@ -159,15 +159,26 @@
       <p>&copy; 2027 Nama Anda</p>
     </footer>
   </div>
-  <script>
+    <script>
     const buttons = document.querySelectorAll("button.side-btn");
     const panels = document.querySelectorAll(".project-panel");
     const toggleBtn = document.getElementById("toggleSidebar");
+    const pageShell = document.querySelector(".page-shell");
+    const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
+
+    const setSidebarHidden = (hidden) => {
+      document.body.classList.toggle("sidebar-hidden", hidden);
+      toggleBtn.setAttribute("aria-expanded", String(!hidden));
+    };
+
+    if (isMobile()) setSidebarHidden(true);
+
     const setSubmenu = (menuBtn, open) => {
       document.getElementById(menuBtn.dataset.submenu).classList.toggle("open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
       menuBtn.querySelector(".caret").textContent = open ? "\u25BE" : "\u25B8";
     };
+
     const showPanel = (id) => {
       buttons.forEach((b) => b.classList.toggle("active", b.dataset.target === id));
       panels.forEach((p) => p.classList.toggle("active", p.id === id));
@@ -178,6 +189,7 @@
         if (parentBtn) setSubmenu(parentBtn, true);
       }
     };
+
     buttons.forEach((btn) => {
       btn.onclick = () => {
         if (btn.classList.contains("has-sub")) {
@@ -187,17 +199,27 @@
           else showPanel(btn.dataset.target);
         } else {
           showPanel(btn.dataset.target);
+          if (isMobile()) setSidebarHidden(true);
         }
       };
     });
+
     document.querySelectorAll(".jump-btn").forEach((b) => {
       b.onclick = () => showPanel(b.dataset.jump);
     });
+
     document.getElementById("topProyekLink").onclick = () => showPanel("proyek-panel");
-    toggleBtn.onclick = () => {
-      const hidden = document.body.classList.toggle("sidebar-hidden");
-      toggleBtn.setAttribute("aria-expanded", String(!hidden));
+
+    toggleBtn.onclick = (e) => {
+      e.stopPropagation();
+      setSidebarHidden(!document.body.classList.contains("sidebar-hidden"));
     };
+
+    pageShell.addEventListener("click", () => {
+      if (isMobile() && !document.body.classList.contains("sidebar-hidden")) {
+        setSidebarHidden(true);
+      }
+    });
   </script>
 </body>
 </html>
