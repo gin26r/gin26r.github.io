@@ -90,11 +90,17 @@
       .profile-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 12px; }
     .profile-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: center top; border: 3px solid #bfdbfe; flex-shrink: 0; }
     body.dark-mode .profile-avatar { border-color: #3b82f6; }
+      .side-head { justify-content: flex-start; gap: 10px; }
+    .side-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid #93c5fd; flex-shrink: 0; }
+    body.dark-mode .side-avatar { border-color: #3b82f6; }
   </style>
 </head>
 <body>
   <aside class="sidebar" aria-label="Menu samping">
-    <div class="side-head"><a class="side-brand" href="#utama">Nama Anda</a></div>
+    <div class="side-head">
+      <img class="side-avatar" src="images/cp.jpg" alt="Foto mini Nama Anda">
+      <a class="side-brand" href="#utama">Nama Anda</a>
+    </div>
     <button type="button" class="side-btn active" data-target="profile-panel">Profile</button>
     <button type="button" class="side-btn" data-target="development-panel">Development</button>
     <button type="button" class="side-btn has-sub" data-target="lms-panel" data-submenu="lmsSubmenu" aria-expanded="false"><span>LMS</span><span class="caret">&#9656;</span></button>
