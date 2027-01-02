@@ -57,25 +57,24 @@
 </head>
 <body>
   <aside class="sidebar" aria-label="Menu samping">
-    <div class="side-head">
-      <a class="side-brand" href="#utama">Nama Anda</a>
+    <div class="side-head"><a class="side-brand" href="#utama">Nama Anda</a></div>
+    <button type="button" class="side-btn active" data-target="profile-panel">Profile</button>
+    <button type="button" class="side-btn" data-target="development-panel">Development</button>
+    <button type="button" class="side-btn has-sub" data-target="lms-panel" data-submenu="lmsSubmenu" aria-expanded="false"><span>LMS</span><span class="caret">&#9656;</span></button>
+    <div id="lmsSubmenu" class="submenu">
+      <button type="button" class="side-btn sub-btn" data-target="lms-learning" data-parent="lmsSubmenu">Learning</button>
+      <button type="button" class="side-btn sub-btn" data-target="lms-assessment" data-parent="lmsSubmenu">Assessment</button>
     </div>
-    <button type="button" class="side-btn active" data-target="beranda-panel">Beranda</button>
-    <button type="button" id="proyekMenuBtn" class="side-btn" data-target="proyek-panel" aria-expanded="false">
-      <span>Proyek</span>
-      <span id="proyekCaret">&#9656;</span>
-    </button>
+    <button type="button" class="side-btn has-sub" data-target="proyek-panel" data-submenu="proyekSubmenu" aria-expanded="false"><span>Proyek</span><span class="caret">&#9656;</span></button>
     <div id="proyekSubmenu" class="submenu">
-      <button type="button" class="side-btn sub-btn" data-target="proyek-1">Nama Proyek 1</button>
-      <button type="button" class="side-btn sub-btn" data-target="proyek-2">Nama Proyek 2</button>
-      <button type="button" class="side-btn sub-btn" data-target="proyek-3">Nama Proyek 3</button>
+      <button type="button" class="side-btn sub-btn" data-target="proyek-educations" data-parent="proyekSubmenu">Educations</button>
+      <button type="button" class="side-btn sub-btn" data-target="proyek-technicals" data-parent="proyekSubmenu">Technicals</button>
     </div>
     <div class="side-bottom">
       <a class="side-btn" href="#keahlian">Keahlian</a>
       <a class="side-btn" href="#kontak">Kontak</a>
     </div>
   </aside>
-
   <div class="page-shell">
     <nav class="topbar">
       <div class="container topbar-inner">
@@ -90,48 +89,58 @@
         </div>
       </div>
     </nav>
-
     <main class="container main-space">
       <section id="utama">
-        <div id="beranda-panel" class="project-panel active">
+        <div id="profile-panel" class="project-panel active">
           <p class="label">Portofolio Digital</p>
           <h1>Halo, saya Nama Anda</h1>
           <p class="bio">Ringkasan singkat tentang bidang Anda, pengalaman utama, dan jenis karya yang biasa dikerjakan.</p>
           <button type="button" class="btn jump-btn" data-jump="proyek-panel">Jelajahi Proyek</button>
         </div>
+        <div id="development-panel" class="project-panel">
+          <p class="meta">Development</p>
+          <h3>Development</h3>
+          <p>Tuliskan ringkasan pengembangan sistem, aplikasi, atau eksperimen teknis Anda di sini.</p>
+        </div>
+        <div id="lms-panel" class="project-panel">
+          <p class="meta">Ringkasan</p>
+          <h3>LMS</h3>
+          <p>Pilih bagian Learning atau Assessment dari sub-menu di samping atau daftar di bawah.</p>
+          <div class="summary-list">
+            <button type="button" class="summary-item jump-btn" data-jump="lms-learning"><strong>Learning</strong> &mdash; Materi dan modul pembelajaran</button>
+            <button type="button" class="summary-item jump-btn" data-jump="lms-assessment"><strong>Assessment</strong> &mdash; Evaluasi, kuis, dan latihan</button>
+          </div>
+        </div>
+        <div id="lms-learning" class="project-panel">
+          <p class="meta">LMS &bull; Learning</p>
+          <h3>Learning</h3>
+          <p>Masukkan daftar modul, panduan belajar, atau tautan materi pembelajaran Anda.</p>
+        </div>
+        <div id="lms-assessment" class="project-panel">
+          <p class="meta">LMS &bull; Assessment</p>
+          <h3>Assessment</h3>
+          <p>Masukkan daftar soal latihan, rubrik penilaian, atau dokumentasi evaluasi Anda.</p>
+        </div>
         <div id="proyek-panel" class="project-panel">
           <p class="meta">Ringkasan</p>
           <h3>Daftar Proyek</h3>
-          <p>Pilih salah satu proyek dari sub-menu di samping atau daftar di bawah.</p>
+          <p>Pilih kategori Educations atau Technicals dari sub-menu di samping atau daftar di bawah.</p>
           <div class="summary-list">
-            <button type="button" class="summary-item jump-btn" data-jump="proyek-1"><strong>Nama Proyek 1</strong> &mdash; Kategori 1 (2027)</button>
-            <button type="button" class="summary-item jump-btn" data-jump="proyek-2"><strong>Nama Proyek 2</strong> &mdash; Kategori 2 (2027)</button>
-            <button type="button" class="summary-item jump-btn" data-jump="proyek-3"><strong>Nama Proyek 3</strong> &mdash; Kategori 3 (2027)</button>
+            <button type="button" class="summary-item jump-btn" data-jump="proyek-educations"><strong>Educations</strong> &mdash; Proyek bidang pendidikan</button>
+            <button type="button" class="summary-item jump-btn" data-jump="proyek-technicals"><strong>Technicals</strong> &mdash; Proyek teknis dan implementasi</button>
           </div>
         </div>
-        <div id="proyek-1" class="project-panel">
-          <p class="meta">Kategori 1 &bull; 2027</p>
-          <h3>Nama Proyek 1</h3>
-          <p>Jelaskan masalah yang diselesaikan, peran Anda, dan hasil akhirnya secara singkat.</p>
-          <p><strong>Alat yang dipakai:</strong> Alat A, Alat B, Alat C</p>
-          <a href="https://github.com" target="_blank" rel="noopener">Lihat detail &rarr;</a>
+        <div id="proyek-educations" class="project-panel">
+          <p class="meta">Proyek &bull; Educations</p>
+          <h3>Educations</h3>
+          <p>Tuliskan daftar proyek atau karya yang berkaitan dengan pendidikan dan pelatihan.</p>
         </div>
-        <div id="proyek-2" class="project-panel">
-          <p class="meta">Kategori 2 &bull; 2027</p>
-          <h3>Nama Proyek 2</h3>
-          <p>Tambahkan latar belakang proyek, langkah pengerjaan utama, dan manfaat yang dihasilkan.</p>
-          <p><strong>Alat yang dipakai:</strong> Alat D, Alat E</p>
-          <a href="https://github.com" target="_blank" rel="noopener">Lihat detail &rarr;</a>
-        </div>
-        <div id="proyek-3" class="project-panel">
-          <p class="meta">Kategori 3 &bull; 2027</p>
-          <h3>Nama Proyek 3</h3>
-          <p>Tuliskan ringkasan pengujian, tantangan yang dihadapi, serta tautan dokumentasi.</p>
-          <p><strong>Alat yang dipakai:</strong> Alat F, Alat G</p>
-          <a href="https://github.com" target="_blank" rel="noopener">Lihat detail &rarr;</a>
+        <div id="proyek-technicals" class="project-panel">
+          <p class="meta">Proyek &bull; Technicals</p>
+          <h3>Technicals</h3>
+          <p>Tuliskan daftar proyek teknis, konfigurasi sistem, atau dokumentasi perangkat.</p>
         </div>
       </section>
-
       <section id="keahlian">
         <h2>Keahlian Utama</h2>
         <ul class="skills">
@@ -141,50 +150,55 @@
           <li>Keahlian 4</li>
         </ul>
       </section>
-
       <section id="kontak">
         <h2>Kontak</h2>
         <p>Email: <a href="mailto:emailanda@contoh.com">emailanda@contoh.com</a></p>
         <p>GitHub: <a href="https://github.com" target="_blank" rel="noopener">https://github.com</a></p>
       </section>
     </main>
-
     <footer class="container footer">
       <p>&copy; 2027 Nama Anda</p>
     </footer>
   </div>
-
   <script>
     const buttons = document.querySelectorAll("button.side-btn");
     const panels = document.querySelectorAll(".project-panel");
     const toggleBtn = document.getElementById("toggleSidebar");
-    const proyekBtn = document.getElementById("proyekMenuBtn");
-    const submenu = document.getElementById("proyekSubmenu");
-    const caret = document.getElementById("proyekCaret");
-    const setSubmenu = (open) => {
-      submenu.classList.toggle("open", open);
-      proyekBtn.setAttribute("aria-expanded", String(open));
-      caret.textContent = open ? "\u25BE" : "\u25B8";
+    const setSubmenu = (menuBtn, open) => {
+      document.getElementById(menuBtn.dataset.submenu).classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.querySelector(".caret").textContent = open ? "\u25BE" : "\u25B8";
     };
-        const showPanel = (id) => {
+    const showPanel = (id) => {
       buttons.forEach((b) => b.classList.toggle("active", b.dataset.target === id));
       panels.forEach((p) => p.classList.toggle("active", p.id === id));
-      if (id.startsWith("proyek-")) setSubmenu(true);
+      const activeBtn = document.querySelector('button.side-btn[data-target="' + id + '"]');
+      if (activeBtn && activeBtn.dataset.submenu) setSubmenu(activeBtn, true);
+      if (activeBtn && activeBtn.dataset.parent) {
+        const parentBtn = document.querySelector('button.has-sub[data-submenu="' + activeBtn.dataset.parent + '"]');
+        if (parentBtn) setSubmenu(parentBtn, true);
+      }
     };
     buttons.forEach((btn) => {
       btn.onclick = () => {
-        if (btn === proyekBtn) {
-          const onSummary = document.getElementById("proyek-panel").classList.contains("active");
-          if (submenu.classList.contains("open") && onSummary) setSubmenu(false);
-          else showPanel("proyek-panel");
+        if (btn.classList.contains("has-sub")) {
+          const isOpen = document.getElementById(btn.dataset.submenu).classList.contains("open");
+          const onSelf = document.getElementById(btn.dataset.target).classList.contains("active");
+          if (isOpen && onSelf) setSubmenu(btn, false);
+          else showPanel(btn.dataset.target);
         } else {
           showPanel(btn.dataset.target);
         }
       };
     });
-    document.querySelectorAll(".jump-btn").forEach((b) => (b.onclick = () => showPanel(b.dataset.jump)));
+    document.querySelectorAll(".jump-btn").forEach((b) => {
+      b.onclick = () => showPanel(b.dataset.jump);
+    });
     document.getElementById("topProyekLink").onclick = () => showPanel("proyek-panel");
-    toggleBtn.onclick = () => toggleBtn.setAttribute("aria-expanded", String(!document.body.classList.toggle("sidebar-hidden")));
+    toggleBtn.onclick = () => {
+      const hidden = document.body.classList.toggle("sidebar-hidden");
+      toggleBtn.setAttribute("aria-expanded", String(!hidden));
+    };
   </script>
 </body>
 </html>
