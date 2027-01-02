@@ -45,6 +45,33 @@
       flex-wrap: wrap;
     }
 
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background-color: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
     .brand {
       font-weight: 700;
       color: #0f172a;
@@ -139,6 +166,14 @@
       grid-template-columns: 240px 1fr;
       gap: 20px;
       align-items: start;
+    }
+
+    .project-layout.sidebar-hidden {
+      grid-template-columns: 1fr;
+    }
+
+    .project-layout.sidebar-hidden .sidebar {
+      display: none;
     }
 
     .sidebar {
@@ -248,7 +283,16 @@
 <body>
   <nav class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#utama">Nama Anda</a>
+      <div class="brand-group">
+        <button
+          type="button"
+          id="toggleSidebar"
+          class="menu-toggle"
+          aria-label="Sembunyikan atau tampilkan menu samping"
+          aria-expanded="true"
+        >&#9776;</button>
+        <a class="brand" href="#utama">Nama Anda</a>
+      </div>
       <div class="top-links">
         <a href="#keahlian">Keahlian</a>
         <a href="#utama">Proyek</a>
@@ -259,7 +303,7 @@
 
   <main class="container main-space">
     <section id="utama">
-      <div class="project-layout">
+      <div id="projectLayout" class="project-layout">
         <aside class="sidebar" aria-label="Menu samping">
           <button type="button" class="side-btn active" data-target="beranda-panel">
             Beranda
@@ -339,6 +383,8 @@
   <script>
     const buttons = document.querySelectorAll(".side-btn");
     const panels = document.querySelectorAll(".project-panel");
+    const toggleBtn = document.getElementById("toggleSidebar");
+    const layout = document.getElementById("projectLayout");
 
     function showPanel(targetId) {
       buttons.forEach((item) => {
@@ -355,6 +401,11 @@
 
     document.querySelectorAll(".jump-btn").forEach((btn) => {
       btn.addEventListener("click", () => showPanel(btn.dataset.jump));
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      const hidden = layout.classList.toggle("sidebar-hidden");
+      toggleBtn.setAttribute("aria-expanded", String(!hidden));
     });
   </script>
 </body>
