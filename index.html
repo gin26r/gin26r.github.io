@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portofolio - Nama Anda</title>
-        <style>
+  <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -36,9 +36,11 @@
     .brand-group { display: flex; align-items: center; gap: 10px; }
     .menu-toggle { width: 36px; height: 36px; background: #1e293b; color: #ffffff; border: 1px solid #334155; border-radius: 8px; font-size: 1.15rem; cursor: pointer; }
     .menu-toggle:hover { background: #334155; }
-    .top-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .top-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
     .top-links a { color: #e2e8f0; text-decoration: none; font-size: 0.94rem; font-weight: 500; }
     .top-links a:hover { color: #93c5fd; }
+    .theme-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 5px 12px; font: inherit; font-size: 0.88rem; font-weight: 500; cursor: pointer; }
+    .theme-btn:hover { background: #334155; }
     .main-space { margin-top: 28px; flex: 1; }
     section { margin-bottom: 40px; scroll-margin-top: 76px; }
     .project-panel { display: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; }
@@ -58,18 +60,11 @@
     .skills li { background: #e0e7ff; color: #1e3a8a; font-size: 0.9rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; }
     a { color: #2563eb; }
     .footer { border-top: 1px solid #e2e8f0; padding: 18px 20px; color: #64748b; font-size: 0.9rem; }
-    @media (max-width: 720px) {
-      .page-shell { margin-left: 0; }
-      .container { margin: 0 auto; }
-      body:not(.sidebar-hidden) .sidebar { box-shadow: 4px 0 20px rgba(15, 23, 42, 0.12); }
-    }
-      .theme-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 5px 12px; font: inherit; font-size: 0.88rem; font-weight: 500; cursor: pointer; }
-    .theme-btn:hover { background: #334155; }
     body.dark-mode {
       color: #e2e8f0;
       background:
         linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.82)),
-        url("images/bg.jpeg") center / cover no-repeat fixed;
+        url("images/bewd.jpeg") center / cover no-repeat fixed;
     }
     body.dark-mode .sidebar { background: #0f172a; border-right-color: #1e293b; }
     body.dark-mode .side-brand { color: #f8fafc; }
@@ -87,7 +82,12 @@
     body.dark-mode .skills li { background: #1e3a8a; color: #dbeafe; }
     body.dark-mode a { color: #93c5fd; }
     body.dark-mode .footer { border-top-color: #334155; }
-</style>
+    @media (max-width: 720px) {
+      .page-shell { margin-left: 0; }
+      .container { margin: 0 auto; }
+      body:not(.sidebar-hidden) .sidebar { box-shadow: 4px 0 20px rgba(15, 23, 42, 0.12); }
+    }
+  </style>
 </head>
 <body>
   <aside class="sidebar" aria-label="Menu samping">
@@ -116,6 +116,7 @@
           <span class="side-brand">Portofolio Digital</span>
         </div>
         <div class="top-links">
+          <button type="button" id="themeToggle" class="theme-btn" aria-label="Ganti tema terang atau gelap">Gelap</button>
           <a href="#kontak">Kontak</a>
         </div>
       </div>
@@ -146,12 +147,12 @@
             <a class="summary-item" style="text-decoration: none;" href="https://contoh-situs-2.com" target="_blank" rel="noopener noreferrer">
               <strong>Nama Proyek / Web 2</strong> &mdash; Deskripsi singkat dokumentasi atau demo &nearr;
             </a>
-            <a class="summary-item" style="text-decoration: none;" href="https://github.com" target="_blank" rel="noopener noreferrer">
+                        <a class="summary-item" style="text-decoration: none;" href="https://github.com" target="_blank" rel="noopener noreferrer">
               <strong>Repositori GitHub</strong> &mdash; Kode sumber dan catatan pembaruan &nearr;
             </a>
           </div>
         </div>
-                <div id="lms-panel" class="project-panel">
+        <div id="lms-panel" class="project-panel">
           <p class="meta">Ringkasan</p>
           <h3>LMS</h3>
           <p>Pilih bagian Learning atau Assessment dari sub-menu di samping atau daftar di bawah.</p>
@@ -161,11 +162,6 @@
           </div>
         </div>
         <div id="lms-learning" class="project-panel">
-          <p class="meta">LMS &bull; Learning</p>
-          <h3>Learning</h3>
-          <p>Masukkan daftar modul, panduan belajar, atau tautan materi pembelajaran Anda.</p>
-        </div>
-        <div id8="lms-learning" class="project-panel">
           <p class="meta">LMS &bull; Learning</p>
           <h3>Learning</h3>
           <p>Masukkan daftar modul, panduan belajar, atau tautan materi pembelajaran Anda.</p>
@@ -196,10 +192,6 @@
         </div>
       </section>
       <section id="kontak">
-        <div class="top-links">
-  <button type="button" id="themeToggle" class="theme-btn" aria-label="Ganti tema terang atau gelap">Gelap</button>
-  <a href="#kontak">Kontak</a>
-</div>
         <h2>Kontak</h2>
         <p>Email: <a href="mailto:emailanda@contoh.com">emailanda@contoh.com</a></p>
         <p>GitHub: <a href="https://github.com" target="_blank" rel="noopener">https://github.com</a></p>
@@ -209,7 +201,63 @@
       <p>&copy; 2027 Nama Anda</p>
     </footer>
   </div>
-      const themeBtn = document.getElementById("themeToggle");
+  <script>
+    const buttons = document.querySelectorAll("button.side-btn");
+    const panels = document.querySelectorAll(".project-panel");
+    const toggleBtn = document.getElementById("toggleSidebar");
+    const pageShell = document.querySelector(".page-shell");
+    const themeBtn = document.getElementById("themeToggle");
+    const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
+    const setSidebarHidden = (hidden) => {
+      document.body.classList.toggle("sidebar-hidden", hidden);
+      if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(!hidden));
+    };
+    if (isMobile()) setSidebarHidden(true);
+    const setSubmenu = (menuBtn, open) => {
+      const sub = document.getElementById(menuBtn.dataset.submenu);
+      if (sub) sub.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      const caret = menuBtn.querySelector(".caret");
+      if (caret) caret.textContent = open ? "\u25BE" : "\u25B8";
+    };
+    const showPanel = (id) => {
+      buttons.forEach((b) => b.classList.toggle("active", b.dataset.target === id));
+      panels.forEach((p) => p.classList.toggle("active", p.id === id));
+      const activeBtn = document.querySelector('button.side-btn[data-target="' + id + '"]');
+      if (activeBtn && activeBtn.dataset.submenu) setSubmenu(activeBtn, true);
+      if (activeBtn && activeBtn.dataset.parent) {
+        const parentBtn = document.querySelector('button.has-sub[data-submenu="' + activeBtn.dataset.parent + '"]');
+        if (parentBtn) setSubmenu(parentBtn, true);
+      }
+    };
+    buttons.forEach((btn) => {
+      btn.onclick = () => {
+        if (btn.classList.contains("has-sub")) {
+          const sub = document.getElementById(btn.dataset.submenu);
+          const targetPanel = document.getElementById(btn.dataset.target);
+          if (sub && sub.classList.contains("open") && targetPanel && targetPanel.classList.contains("active")) {
+            setSubmenu(btn, false);
+          } else {
+            showPanel(btn.dataset.target);
+          }
+        } else {
+          showPanel(btn.dataset.target);
+          if (isMobile()) setSidebarHidden(true);
+        }
+      };
+    });
+    document.querySelectorAll(".jump-btn").forEach((b) => (b.onclick = () => showPanel(b.dataset.jump)));
+    if (toggleBtn) {
+      toggleBtn.onclick = (e) => {
+        e.stopPropagation();
+        setSidebarHidden(!document.body.classList.contains("sidebar-hidden"));
+      };
+    }
+    if (pageShell) {
+      pageShell.addEventListener("click", () => {
+        if (isMobile() && !document.body.classList.contains("sidebar-hidden")) setSidebarHidden(true);
+      });
+    }
     const applyTheme = (dark) => {
       document.body.classList.toggle("dark-mode", dark);
       if (themeBtn) themeBtn.textContent = dark ? "Terang" : "Gelap";
@@ -221,95 +269,8 @@
         localStorage.setItem("portfolioTheme", nextDark ? "dark" : "light");
         applyTheme(nextDark);
       };
-    }  
-  <script>
-    const buttons = document.querySelectorAll("button.side-btn");
-    const panels = document.querySelectorAll(".project-panel");
-    const toggleBtn = document.getElementById("toggleSidebar");
-    const pageShell = document.querySelector(".page-shell");
-    const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
-
-    const setSidebarHidden = (hidden) => {
-      document.body.classList.toggle("sidebar-hidden", hidden);
-      if (toggleBtn) {
-        toggleBtn.setAttribute("aria-expanded", String(!hidden));
-      }
-    };
-
-    if (isMobile()) {
-      setSidebarHidden(true);
-    }
-
-    const setSubmenu = (menuBtn, open) => {
-      const sub = document.getElementById(menuBtn.dataset.submenu);
-      if (sub) {
-        sub.classList.toggle("open", open);
-      }
-      menuBtn.setAttribute("aria-expanded", String(open));
-      const caret = menuBtn.querySelector(".caret");
-      if (caret) {
-        caret.textContent = open ? "\u25BE" : "\u25B8";
-      }
-    };
-
-    const showPanel = (id) => {
-      buttons.forEach((b) => {
-        b.classList.toggle("active", b.dataset.target === id);
-      });
-      panels.forEach((p) => {
-        p.classList.toggle("active", p.id === id);
-      });
-      const activeBtn = document.querySelector('button.side-btn[data-target="' + id + '"]');
-      if (activeBtn && activeBtn.dataset.submenu) {
-        setSubmenu(activeBtn, true);
-      }
-      if (activeBtn && activeBtn.dataset.parent) {
-        const parentBtn = document.querySelector('button.has-sub[data-submenu="' + activeBtn.dataset.parent + '"]');
-        if (parentBtn) {
-          setSubmenu(parentBtn, true);
-        }
-      }
-    };
-
-    buttons.forEach((btn) => {
-      btn.onclick = () => {
-        if (btn.classList.contains("has-sub")) {
-          const sub = document.getElementById(btn.dataset.submenu);
-          const targetPanel = document.getElementById(btn.dataset.target);
-          const isOpen = sub && sub.classList.contains("open");
-          const onSelf = targetPanel && targetPanel.classList.contains("active");
-          if (isOpen && onSelf) {
-            setSubmenu(btn, false);
-          } else {
-            showPanel(btn.dataset.target);
-          }
-        } else {
-          showPanel(btn.dataset.target);
-          if (isMobile()) {
-            setSidebarHidden(true);
-          }
-        }
-      };
-    });
-
-    document.querySelectorAll(".jump-btn").forEach((b) => {
-      b.onclick = () => showPanel(b.dataset.jump);
-    });
-
-    if (toggleBtn) {
-      toggleBtn.onclick = (e) => {
-        e.stopPropagation();
-        setSidebarHidden(!document.body.classList.contains("sidebar-hidden"));
-      };
-    }
-
-    if (pageShell) {
-      pageShell.addEventListener("click", () => {
-        if (isMobile() && !document.body.classList.contains("sidebar-hidden")) {
-          setSidebarHidden(true);
-        }
-      });
     }
   </script>
 </body>
 </html>
+
