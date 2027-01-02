@@ -116,7 +116,7 @@
           <span class="side-brand">Portofolio Digital</span>
         </div>
         <div class="top-links">
-          <button type="button" id="themeToggle" class="theme-btn" aria-label="Ganti tema terang atau gelap">Gelap</button>
+          <button type="button" id="themeToggle" class="theme-btn" aria-label="Aktifkan mode gelap" title="Mode gelap">&#127769;</button>
           <a href="#kontak">Kontak</a>
         </div>
       </div>
@@ -258,9 +258,13 @@
         if (isMobile() && !document.body.classList.contains("sidebar-hidden")) setSidebarHidden(true);
       });
     }
-    const applyTheme = (dark) => {
+        const applyTheme = (dark) => {
       document.body.classList.toggle("dark-mode", dark);
-      if (themeBtn) themeBtn.textContent = dark ? "Terang" : "Gelap";
+      if (themeBtn) {
+        themeBtn.textContent = dark ? "\u2600\uFE0F" : "\uD83C\uDF19";
+        themeBtn.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+        themeBtn.setAttribute("title", dark ? "Mode terang" : "Mode gelap");
+      }
     };
     applyTheme(localStorage.getItem("portfolioTheme") === "dark");
     if (themeBtn) {
