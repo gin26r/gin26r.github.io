@@ -87,6 +87,9 @@
       .container { margin: 0 auto; }
       body:not(.sidebar-hidden) .sidebar { box-shadow: 4px 0 20px rgba(15, 23, 42, 0.12); }
     }
+      .profile-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 12px; }
+    .profile-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: center top; border: 3px solid #bfdbfe; flex-shrink: 0; }
+    body.dark-mode .profile-avatar { border-color: #3b82f6; }
   </style>
 </head>
 <body>
@@ -124,8 +127,13 @@
     <main class="container main-space">
       <section id="utama">
         <div id="profile-panel" class="project-panel active">
-          <p class="label">Portofolio Digital</p>
-          <h1>Halo, saya Nama Anda</h1>
+          <div class="profile-head">
+            <img class="profile-avatar" src="images/px.jpg" alt="Foto profil Nama Anda">
+            <div>
+              <p class="label">Portofolio Digital</p>
+              <h1>Halo, saya Nama Anda</h1>
+            </div>
+          </div>
           <p class="bio">Ringkasan singkat tentang bidang Anda, pengalaman utama, dan jenis karya yang biasa dikerjakan.</p>
           <h2>Keahlian Utama</h2>
           <ul class="skills">
