@@ -106,7 +106,7 @@
         </div>
         <div id="development-panel" class="project-panel">
           <p class="meta">Development</p>
-          <h3>Development</h3>
+          <h3>Development</h3>3
           <p>Tuliskan ringkasan pengembangan sistem, aplikasi, atau eksperimen teknis Anda di sini.</p>
         </div>
         <div id="lms-panel" class="project-panel">
@@ -158,7 +158,7 @@
       <p>&copy; 2027 Nama Anda</p>
     </footer>
   </div>
-    <script>
+      <script>
     const buttons = document.querySelectorAll("button.side-btn");
     const panels = document.querySelectorAll(".project-panel");
     const toggleBtn = document.getElementById("toggleSidebar");
@@ -167,38 +167,63 @@
 
     const setSidebarHidden = (hidden) => {
       document.body.classList.toggle("sidebar-hidden", hidden);
-      toggleBtn.setAttribute("aria-expanded", String(!hidden));
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-expanded", String(!hidden));
+      }
     };
 
-    if (isMobile()) setSidebarHidden(true);
+    if (isMobile()) {
+      setSidebarHidden(true);
+    }
 
     const setSubmenu = (menuBtn, open) => {
-      document.getElementById(menuBtn.dataset.submenu).classList.toggle("open", open);
+      const sub = document.getElementById(menuBtn.dataset.submenu);
+      if (sub) {
+        sub.classList.toggle("open", open);
+      }
       menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.querySelector(".caret").textContent = open ? "\u25BE" : "\u25B8";
+      const caret = menuBtn.querySelector(".caret");
+      if (caret) {
+        caret.textContent = open ? "\u25BE" : "\u25B8";
+      }
     };
 
     const showPanel = (id) => {
-      buttons.forEach((b) => b.classList.toggle("active", b.dataset.target === id));
-      panels.forEach((p) => p.classList.toggle("active", p.id === id));
+      buttons.forEach((b) => {
+        b.classList.toggle("active", b.dataset.target === id);
+      });
+      panels.forEach((p) => {
+        p.classList.toggle("active", p.id === id);
+      });
       const activeBtn = document.querySelector('button.side-btn[data-target="' + id + '"]');
-      if (activeBtn && activeBtn.dataset.submenu) setSubmenu(activeBtn, true);
+      if (activeBtn && activeBtn.dataset.submenu) {
+        setSubmenu(activeBtn, true);
+      }
       if (activeBtn && activeBtn.dataset.parent) {
         const parentBtn = document.querySelector('button.has-sub[data-submenu="' + activeBtn.dataset.parent + '"]');
-        if (parentBtn) setSubmenu(parentBtn, true);
+        if (parentBtn) {
+          setSubmenu(parentBtn, true);
+        }
       }
     };
 
     buttons.forEach((btn) => {
       btn.onclick = () => {
         if (btn.classList.contains("has-sub")) {
-          const isOpen = document.getElementById(btn.dataset.submenu).classList.contains("open");
-          const onSelf = document.getElementById(btn.dataset.target).classList.contains("active");
-          if (isOpen && onSelf) setSubmenu(btn, false);
-          else showPanel(btn.dataset.target);
+          const sub = document.getElementById(btn.dataset.submenu);
+          const targetPanel = document.getElementById(btn.dataset.target);
+          const isOpen = sub && sub.classList.contains("open");
+          const onSelf = targetPanel && targetPanel.classList.contains("active");
+          if (isOpen && onSelf) {
+            setSubmenu(btn, false);
+          } else {
+            showPanel(btn.dataset.target);
+          }
         } else {
           showPanel(btn.dataset.target);
-          if (isMobile()) setSidebarHidden(true);
+          if (isMobile()) {
+            setSidebarHidden(true);
+          }
         }
       };
     });
@@ -207,18 +232,20 @@
       b.onclick = () => showPanel(b.dataset.jump);
     });
 
-    document.getElementById("topProyekLink").onclick = () => showPanel("proyek-panel");
+    if (toggleBtn) {
+      toggleBtn.onclick = (e) => {
+        e.stopPropagation();
+        setSidebarHidden(!document.body.classList.contains("sidebar-hidden"));
+      };
+    }
 
-    toggleBtn.onclick = (e) => {
-      e.stopPropagation();
-      setSidebarHidden(!document.body.classList.contains("sidebar-hidden"));
-    };
-
-    pageShell.addEventListener("click", () => {
-      if (isMobile() && !document.body.classList.contains("sidebar-hidden")) {
-        setSidebarHidden(true);
-      }
-    });
+    if (pageShell) {
+      pageShell.addEventListener("click", () => {
+        if (isMobile() && !document.body.classList.contains("sidebar-hidden")) {
+          setSidebarHidden(true);
+        }
+      });
+    }
   </script>
 </body>
 </html>
