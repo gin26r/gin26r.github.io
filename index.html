@@ -4,32 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portofolio - Nama Anda</title>
-    <style>
+      <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1f2937; background: #f8fafc; }
-    .sidebar { position: fixed; top: 0; left: 0; width: 260px; height: 100vh; display: flex; flex-direction: column; gap: 6px; padding: 16px 12px; background: #f0f4f9; border-right: 1px solid #e2e8f0; overflow-y: auto; z-index: 20; }
+    .sidebar { position: fixed; top: 0; left: 0; width: 260px; height: 100vh; display: flex; flex-direction: column; gap: 6px; padding: 16px 12px; background: #dbeafe; border-right: 1px solid #bfdbfe; overflow-y: auto; z-index: 20; }
     .side-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 12px; }
     .side-brand { font-weight: 700; color: #0f172a; text-decoration: none; font-size: 1rem; }
-    .side-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; background: transparent; color: #334155; border: 1px solid transparent; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 0.94rem; font-weight: 500; cursor: pointer; text-decoration: none; }
-    .side-btn:hover { background: #e2e8f0; }
-    .side-btn.active { background: #dbeafe; color: #1d4ed8; font-weight: 600; }
-    .submenu { display: none; flex-direction: column; gap: 4px; margin-left: 14px; padding-left: 10px; border-left: 2px solid #cbd5e1; }
+    .side-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; background: transparent; color: #1e293b; border: 1px solid transparent; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 0.94rem; font-weight: 500; cursor: pointer; text-decoration: none; }
+    .side-btn:hover { background: #bfdbfe; }
+    .side-btn.active { background: #ffffff; color: #1d4ed8; font-weight: 600; }
+    .submenu { display: none; flex-direction: column; gap: 4px; margin-left: 14px; padding-left: 10px; border-left: 2px solid #93c5fd; }
     .submenu.open { display: flex; }
     .sub-btn { font-size: 0.89rem; padding: 7px 10px; }
-    .side-bottom { margin-top: auto; padding-top: 12px; border-top: 1px solid #dbe3ee; display: flex; flex-direction: column; gap: 4px; }
+    .side-bottom { margin-top: auto; padding-top: 12px; border-top: 1px solid #93c5fd; display: flex; flex-direction: column; gap: 4px; }
     .page-shell { margin-left: 260px; min-height: 100vh; display: flex; flex-direction: column; transition: margin-left 0.2s ease; }
     body.sidebar-hidden .sidebar { display: none; }
     body.sidebar-hidden .page-shell { margin-left: 0; }
     .container { max-width: 960px; margin: 0 auto 0 28px; padding: 0 20px; width: 100%; }
     body.sidebar-hidden .container { max-width: none; margin: 0; padding: 0 28px; }
-    .topbar { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .topbar { position: sticky; top: 0; z-index: 10; background: #0f172a; border-bottom: 1px solid #1e293b; color: #ffffff; }
+    .topbar .side-brand { color: #ffffff; }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; flex-wrap: wrap; }
     .brand-group { display: flex; align-items: center; gap: 10px; }
-    .menu-toggle { width: 36px; height: 36px; background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1.15rem; cursor: pointer; }
+    .menu-toggle { width: 36px; height: 36px; background: #1e293b; color: #ffffff; border: 1px solid #334155; border-radius: 8px; font-size: 1.15rem; cursor: pointer; }
+    .menu-toggle:hover { background: #334155; }
     .top-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .top-links a { color: #475569; text-decoration: none; font-size: 0.94rem; font-weight: 500; }
-    .top-links a:hover { color: #2563eb; }
+    .top-links a { color: #e2e8f0; text-decoration: none; font-size: 0.94rem; font-weight: 500; }
+    .top-links a:hover { color: #93c5fd; }
     .main-space { margin-top: 28px; flex: 1; }
     section { margin-bottom: 40px; scroll-margin-top: 76px; }
     .project-panel { display: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; }
